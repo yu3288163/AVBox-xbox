@@ -83,6 +83,12 @@ internal class PlayContainerOverlays(private val host: PlayContainer) {
     }
 
     fun openDanmuSearchSheet() {
+        // 应用户要求：彻底禁用弹幕搜索弹窗（App 侧兜底，任何触发都不再弹出）
+        return
+    }
+
+    @Suppress("unused")
+    private fun openDanmuSearchSheetOriginal() {
         if (!host.isAttached()) return
         val vod = host.scheduler.vod()
         val series = if (vod == null) null else host.scheduler.currentSeries(vod.playFlag, vod.playIndex)

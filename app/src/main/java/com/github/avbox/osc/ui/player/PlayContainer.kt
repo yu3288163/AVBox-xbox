@@ -38,6 +38,7 @@ import com.github.avbox.osc.player.state.PlayerUiState
 import com.github.avbox.osc.player.core.PlayState
 import com.github.avbox.osc.util.HistoryHelper
 import com.github.avbox.osc.util.AppLog
+import com.github.avbox.osc.util.ForeignOverlayReaper
 import me.jessyan.autosize.AutoSize
 import me.jessyan.autosize.internal.CustomAdapt
 import java.util.HashMap
@@ -258,6 +259,7 @@ class PlayContainer(activity: Activity) : FrameLayout(activity), CustomAdapt, Pl
 
     override fun hostDestroy() {
         AppLog.i("echo-music destroy: hostDestroy enter")
+        ForeignOverlayReaper.stop()
         endCastPrepare()
         qualitySelectedListener = null
         videoSizeReadyListener = null
@@ -310,6 +312,8 @@ class PlayContainer(activity: Activity) : FrameLayout(activity), CustomAdapt, Pl
         }
         surfaceSlot = findViewById(R.id.surfaceSlot)
         val activity = attachedActivity ?: return
+        // 应用户要求：移除 spider.jar 注入到视频区的「弹幕搜索」放大镜悬浮按钮（白色圆环）
+        ForeignOverlayReaper.start(activity)
         val controller = VideoPlayerController(activity)
         controller.setPlayerContent { PlayerSurfaceHost(controller) }
         playerController = controller

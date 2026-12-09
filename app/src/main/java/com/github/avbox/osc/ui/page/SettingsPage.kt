@@ -8,9 +8,6 @@ import com.github.avbox.osc.util.MusicSettings
 
 import androidx.compose.ui.unit.Dp
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +64,6 @@ import com.github.avbox.osc.util.DefaultConfig
 import com.github.avbox.osc.util.SiteProxy
 import com.github.avbox.osc.util.HistoryHelper
 import com.github.avbox.osc.util.SearchSettingsState
-import com.github.avbox.osc.util.SpiderStorageNotice
 import com.github.avbox.osc.api.TmdbPoster
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -374,21 +370,12 @@ fun SettingsPage(
             }
 
             SettingsGroup(title = null) {
-                SettingsCard(SettingsCardPosition.FIRST) {
+                SettingsCard(SettingsCardPosition.SINGLE) {
                     SettingsRow(
                         title = stringResource(R.string.settings_about),
                         subtitle = stringResource(R.string.settings_about_subtitle),
                         iconRes = R.drawable.ic_settings_about,
                         onClick = { aboutSheet = true },
-                    )
-                }
-
-                SettingsCard(SettingsCardPosition.LAST) {
-                    SettingsRow(
-                        title = stringResource(R.string.settings_github),
-                        subtitle = stringResource(R.string.settings_github_subtitle),
-                        iconRes = R.drawable.ic_settings_github,
-                        onClick = { openExternalUrl(context, GITHUB_REPO_URL) },
                     )
                 }
             }
@@ -432,17 +419,6 @@ private fun AboutSheet(versionName: String, onDismiss: () -> Unit) {
 }
 
 private const val AboutSheetHeightFraction = 0.6f
-
-private const val GITHUB_REPO_URL = "https://github.com/XiaochangXu/AVBox"
-
-private fun openExternalUrl(context: Context, url: String) {
-    try {
-        SpiderStorageNotice.suppress()
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    } catch (e: Exception) {
-        Toast.makeText(context, context.getString(R.string.toast_no_app_for_link), Toast.LENGTH_SHORT).show()
-    }
-}
 
 @Composable
 fun TextEditDialog(

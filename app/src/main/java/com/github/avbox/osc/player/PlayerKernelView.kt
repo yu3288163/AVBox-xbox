@@ -245,6 +245,12 @@ class PlayerKernelView : BasePlayerView, DrawHandler.Callback {
     }
 
     fun setArtwork(url: String?) {
+        // 临时诊断：彻底禁用封面图层（定位白色圆环来源）
+        clearArtwork()
+    }
+
+    @Suppress("unused")
+    private fun setArtworkOriginal(url: String?) {
         if (url.isNullOrEmpty()) {
             clearArtwork()
             return

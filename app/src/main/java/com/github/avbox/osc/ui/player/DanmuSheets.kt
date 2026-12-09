@@ -88,16 +88,8 @@ fun DanmuSettingSheet(sheet: DanmuSettingSheetState, onDismiss: () -> Unit) {
                 )
             }
 
-            SheetLabelRow(stringResource(R.string.danmu_online)) {
-                SheetButton(
-                    text = stringResource(R.string.common_search),
-                    onClick = {
-                        dismissThen { sheet.onOpenSearch() }
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-                SheetLabelRow(stringResource(R.string.danmu_color)) {
+            // 应用户要求：弹幕搜索弹窗已移除，不再显示"搜索"入口按钮
+            SheetLabelRow(stringResource(R.string.danmu_color)) {
                     SheetChipRow(
                         listOf(
                             stringResource(R.string.common_default),

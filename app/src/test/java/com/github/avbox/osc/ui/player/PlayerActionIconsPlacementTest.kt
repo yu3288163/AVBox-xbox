@@ -153,6 +153,27 @@ class PlayerActionIconsPlacementTest {
         rule.onNodeWithContentDescription(castLabel(), useUnmergedTree = true).assertExists()
     }
 
+    @Test
+    @Config(qualifiers = "w1280dp-h840dp-land-xxhdpi")
+    fun landscapeTopBarHasGearButtonOpeningParams() {
+        rule.setContent {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .testTag("root"),
+            ) {
+                PlayerTopBar(visibleChromeState(), NoopPlacementActions())
+            }
+        }
+        rule.mainClock.advanceTimeBy(2000)
+        rule.waitForIdle()
+        val gear = rule.onNodeWithContentDescription(moreLabel(), useUnmergedTree = true)
+        gear.assertExists()
+        val height = rule.onNodeWithTag("root").fetchSemanticsNode().size.height.toFloat()
+        val gearY = gear.fetchSemanticsNode().boundsInRoot.center.y
+        assertTrue("设置齿轮必须位于顶栏上半区, 实际 y=$gearY / 高=$height", gearY < height * 0.25f)
+    }
+
     private fun castLabel(): String = rule.activity.getString(R.string.common_cast)
 
     private fun videoLabel(): String = rule.activity.getString(R.string.player_menu_video_track)

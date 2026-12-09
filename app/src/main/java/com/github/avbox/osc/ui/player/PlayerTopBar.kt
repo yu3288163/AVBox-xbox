@@ -111,6 +111,14 @@ internal fun PlayerActionIcons(
             expand = spread,
             onClick = actions::onVideoTrackClicked,
         )
+        PlayerActionIconButton(
+            iconRes = R.drawable.player_ic_params,
+            contentDescription = stringResource(R.string.player_menu_more),
+            box = size,
+            iconSize = iconSize,
+            expand = spread,
+            onClick = actions::onParamsClicked,
+        )
     }
 }
 

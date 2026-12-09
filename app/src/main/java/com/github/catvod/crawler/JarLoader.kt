@@ -273,18 +273,13 @@ class JarLoader {
     }
 
     fun searchDanmuUi(name: String, episode: String, longClick: Boolean) {
-        try {
-            val methods = if (longClick) danmuLongClickMethods else danmuClickMethods
-            val method = methods[recent] ?: methods["main"]
-            if (method == null) return
-            method.invoke(null, name, episode)
-        } catch (e: Throwable) {
-            AppLog.e("JarLoader", e)
-        }
+        // 应用户要求：彻底禁用弹幕搜索 UI（jar 侧不再响应任何触发）
+        return
     }
 
     fun hasDanmuSearchUi(): Boolean {
-        return danmuClickMethods.containsKey(recent) || danmuLongClickMethods.containsKey(recent)
+        // 应用户要求：彻底禁用弹幕搜索 UI（所有入口按钮不再显示）
+        return false
     }
 
     fun jsonExt(key: String, jxs: LinkedHashMap<String, String>, url: String): JSONObject? {
