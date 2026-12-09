@@ -323,6 +323,8 @@
 
     <string name="detail_empty_source">暫無片源，可嘗試換源或搜尋</string>
     <string name="detail_music_player">進入音樂播放器</string>
+    <string name="detail_global_search">全站搜尋</string>
+    <string name="detail_auto_next_season">已播完，自動播放下一季：%1$s</string>
     <string name="detail_uncollect">取消收藏</string>
     <string name="detail_collect">加入收藏</string>
     <string name="detail_source">來源：%1$s</string>
@@ -336,6 +338,10 @@
     <string name="detail_order_desc">倒序</string>
     <string name="detail_switch_source">換源</string>
     <string name="detail_finding_source">尋找片源中…</string>
+    <string name="detail_series">系列劇</string>
+    <string name="detail_series_searching">尋找同系列…</string>
+    <string name="detail_series_season">第%1$d季</string>
+    <string name="detail_series_current">當前</string>
     <string name="detail_recommend">相關推薦</string>
 
     <string name="history_title">歷史</string>

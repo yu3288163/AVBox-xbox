@@ -118,4 +118,10 @@ interface PlaybackViewBridge {
     fun hidePreloadReadyTip()
 
     fun onLinesExhausted(): Boolean
+
+    /**
+     * 当前季最后一集播完时回调，交给页面决定是否可以自动切到下一季。
+     * 返回 true 表示页面已接管（例如已启动切季），播放器不必再提示「已是最后一集」。
+     */
+    fun onLastEpisodeCompleted(): Boolean = false
 }

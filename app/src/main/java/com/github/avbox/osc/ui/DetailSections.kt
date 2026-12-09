@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -241,6 +242,86 @@ internal fun SourceSection(vm: DetailViewModel, currentSourceName: String?) {
                     selected = false,
                     onClick = { vm.candidateForKey(chip.key)?.let { vm.switchSource(it) } },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SeriesSection(vm: DetailViewModel) {
+    val items by vm.seriesItems.collectAsState()
+    val searching by vm.seriesSearching.collectAsState()
+    if (!searching && items.isEmpty()) return
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 6.dp, end = 6.dp, top = 12.dp)
+            .background(MaterialTheme.colorScheme.surfaceBright, RoundedCornerShape(16.dp))
+            .padding(vertical = 12.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SectionTitleIcon(painterResource(R.drawable.ic_detail_episodes))
+            Text(
+                text = stringResource(R.string.detail_series),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            Spacer(Modifier.weight(1f))
+            if (searching) {
+                Text(
+                    text = stringResource(R.string.detail_series_searching),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(
+                if (detailCompactChips()) 8.dp else 10.dp,
+            ),
+        ) {
+            itemsIndexed(items, key = { _, item -> "s${item.season}" }) { _, item ->
+                DetailItemCard(
+                    selected = item.isCurrent,
+                    onClick = { if (!item.isCurrent) vm.switchSeries(item) },
+                    modifier = if (detailCompactChips()) {
+                        Modifier.widthIn(min = DetailChipMinWidth, max = DetailChipMaxWidth)
+                    } else {
+                        Modifier.width(DetailItemWidth)
+                    },
+                ) {
+                    Text(
+                        text = stringResource(R.string.detail_series_season, item.season),
+                        style = if (detailCompactChips()) {
+                            MaterialTheme.typography.labelLarge
+                        } else {
+                            MaterialTheme.typography.titleMedium
+                        },
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (item.isCurrent) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (item.isCurrent) {
+                        Text(
+                            text = stringResource(R.string.detail_series_current),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                }
             }
         }
     }

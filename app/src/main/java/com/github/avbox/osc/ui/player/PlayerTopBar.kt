@@ -44,8 +44,6 @@ import com.github.avbox.osc.player.state.PlayerActions
 import com.github.avbox.osc.player.state.PlayerUiState
 import com.github.avbox.osc.ui.components.marqueeOnOverflow
 
-private val TopBarLineHeight = 36.dp
-
 private val PreviewTopPadding = 4.dp
 
 private val FullscreenTopPadding = 12.dp
@@ -203,22 +201,8 @@ fun PlayerTopBar(state: PlayerUiState, actions: PlayerActions) {
                 ) {
                     if (state.topLeftVisible) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier
-                                .size(TopBarLineHeight)
-                                .playerPressEffect(onTap = { actions.onBackClicked() }),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Image(
-                                painter = painterResource(R.drawable.player_ic_close),
-                                contentDescription = stringResource(R.string.common_back),
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .testTag(TOP_BAR_BACK_TAG),
-                            )
-                        }
                         Column(
-                            modifier = Modifier.padding(start = playerDim(R.dimen.vs_10)),
+                            modifier = Modifier.testTag(TOP_BAR_BACK_TAG),
                         ) {
                             Text(
                                 modifier = Modifier.marqueeOnOverflow(),

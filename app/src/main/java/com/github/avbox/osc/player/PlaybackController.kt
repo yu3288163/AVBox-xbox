@@ -670,7 +670,9 @@ class PlaybackController {
         val currentVod = vod()
         val episodes = currentVod?.seriesMap?.get(currentVod.playFlag)
         if (currentVod == null || episodes == null || currentVod.playIndex + 1 >= episodes.size) {
-            view?.toast(str(R.string.player_last_episode))
+            // 最后一集：先让页面尝试自动切下一季；页面接管了就不再弹「已是最后一集」。
+            val handled = view?.onLastEpisodeCompleted() == true
+            if (!handled) view?.toast(str(R.string.player_last_episode))
             return
         }
         updateSelection(currentVod.playFlag, currentVod.playIndex + 1)

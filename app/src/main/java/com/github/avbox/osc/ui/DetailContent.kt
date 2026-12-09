@@ -39,6 +39,7 @@ import com.github.avbox.osc.api.ApiConfig
 import com.github.avbox.osc.data.FollowDays
 import com.github.avbox.osc.ui.components.FollowReminderSheet
 import com.github.avbox.osc.ui.components.marqueeOnOverflow
+import com.github.avbox.osc.ui.page.jumpToSearch
 
 internal val HeroScrollFadeDistance = 300.dp
 
@@ -108,6 +109,7 @@ internal fun DetailContent(
                 onCast = { activity.openCast() },
                 onCollect = { vm.toggleCollect() },
                 onFollow = { followScheduleOpen = true },
+                onSearch = { activity.jumpToSearch(vm.searchTitleWithoutSeason()) },
                 vm = vm,
                 rollPaused = heroRollPaused,
                 inlineMode = inlinePlayerVisible,
@@ -176,6 +178,10 @@ internal fun DetailContent(
             item(key = "episodes") {
                 EpisodeRow(vm, info, episodes, playIndex, currentFlag)
             }
+        }
+
+        item(key = "series") {
+            SeriesSection(vm)
         }
 
         item(key = "sources") {

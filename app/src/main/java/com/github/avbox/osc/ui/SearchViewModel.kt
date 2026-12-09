@@ -333,6 +333,9 @@ class SearchViewModel(initialTitle: String? = null) : ViewModel(), TmdbPosterCac
         val videos = data.movie?.videoList.orEmpty()
             .filter { !_exactMatch.value || SearchSettings.isExactMatch(it.name, _searchedTitle.value) }
             .sortedByDescending { it.name?.trim() == _searchedTitle.value }
+        // 按源缓存单源列表 + 聚合到搜索标题缓存，供详情页「系列剧」复用整站搜索结果。
+        com.github.avbox.osc.sourcedata.SourceRuntimeState.cacheListVideos(sourceKey, videos)
+        com.github.avbox.osc.sourcedata.SourceRuntimeState.cacheSearchResults(_searchedTitle.value, videos)
         updateResult(sourceKey, videos)
     }
 

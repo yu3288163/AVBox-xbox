@@ -328,6 +328,8 @@
 
     <string name="detail_empty_source">暂无片源,可尝试换源或搜索</string>
     <string name="detail_music_player">进入音乐播放器</string>
+    <string name="detail_global_search">全站搜索</string>
+    <string name="detail_auto_next_season">已播完，自动播放下一季：%1$s</string>
     <string name="detail_uncollect">取消收藏</string>
     <string name="detail_collect">加入收藏</string>
     <string name="detail_source">来源：%1$s</string>
@@ -341,6 +343,10 @@
     <string name="detail_order_desc">倒序</string>
     <string name="detail_switch_source">换源</string>
     <string name="detail_finding_source">寻找片源中…</string>
+    <string name="detail_series">系列剧</string>
+    <string name="detail_series_searching">寻找同系列…</string>
+    <string name="detail_series_season">第%1$d季</string>
+    <string name="detail_series_current">当前</string>
     <string name="detail_recommend">相关推荐</string>
 
     <string name="history_title">历史</string>

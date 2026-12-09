@@ -247,4 +247,9 @@ class PlayContainerViewBridge(private val container: PlayContainer) : PlaybackVi
         val host = container.pageHostRef ?: return false
         return host.onPlaybackLinesExhausted()
     }
+
+    override fun onLastEpisodeCompleted(): Boolean {
+        val host = container.pageHostRef ?: return false
+        return host.onLastEpisodeCompleted()
+    }
 }

@@ -219,6 +219,7 @@ internal fun DetailHero(
     onCast: () -> Unit,
     onCollect: () -> Unit,
     onFollow: () -> Unit,
+    onSearch: () -> Unit,
     vm: DetailViewModel,
     rollPaused: Boolean = false,
     inlineMode: Boolean = false,
@@ -305,6 +306,7 @@ internal fun DetailHero(
                     onMusic = onMusic,
                     onCast = onCast,
                     onFollow = onFollow,
+                    onSearch = onSearch,
                     captionColor = captionColor,
                     flat = true,
                     modifier = Modifier.padding(top = HeroContentTopPadding),
@@ -331,6 +333,7 @@ internal fun DetailHero(
                 onMusic = onMusic,
                 onCast = onCast,
                 onFollow = onFollow,
+                onSearch = onSearch,
             )
         } else {
         Box(
@@ -415,6 +418,7 @@ internal fun DetailHero(
             onMusic = onMusic,
             onCast = onCast,
             onFollow = onFollow,
+            onSearch = onSearch,
             captionColor = captionColor,
             showPlayButton = !inlineMode,
             visible = !inlineMode,
@@ -448,6 +452,7 @@ private fun InlineDetailCard(
     onMusic: () -> Unit,
     onCast: () -> Unit,
     onFollow: () -> Unit,
+    onSearch: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -569,6 +574,12 @@ private fun InlineDetailCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             CardCircleButton(
+                iconRes = R.drawable.ic_detail_search,
+                contentDescription = stringResource(R.string.detail_global_search),
+                onClick = onSearch,
+            )
+            Spacer(Modifier.width(HeroCircleButtonSpacing))
+            CardCircleButton(
                 iconRes = R.drawable.ic_detail_music_player,
                 contentDescription = stringResource(R.string.detail_music_player),
                 onClick = onMusic,
@@ -668,6 +679,7 @@ private fun DetailHeroInfoBlock(
     onMusic: () -> Unit,
     onCast: () -> Unit,
     onFollow: () -> Unit,
+    onSearch: () -> Unit,
     captionColor: Color,
     flat: Boolean = false,
     showPlayButton: Boolean = true,
@@ -728,6 +740,7 @@ private fun DetailHeroInfoBlock(
             onMusic = onMusic,
             onCast = onCast,
             onFollow = onFollow,
+            onSearch = onSearch,
             modifier = Modifier.padding(top = HeroButtonRowSpacing),
         )
     }
@@ -739,6 +752,7 @@ internal fun DetailActionRow(
     onMusic: () -> Unit,
     onCast: () -> Unit,
     onFollow: () -> Unit,
+    onSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -746,6 +760,12 @@ internal fun DetailActionRow(
         horizontalArrangement = Arrangement.spacedBy(HeroCircleButtonSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        HeroCircleButton(
+            iconRes = R.drawable.ic_detail_search,
+            contentDescription = stringResource(R.string.detail_global_search),
+            selected = false,
+            onClick = onSearch,
+        )
         HeroCircleButton(
             iconRes = R.drawable.ic_detail_music_player,
             contentDescription = stringResource(R.string.detail_music_player),

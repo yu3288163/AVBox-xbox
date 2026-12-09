@@ -60,7 +60,8 @@ class ListLoader(
             }, sourceBean.playTimeoutSeconds() * 1000L, "echo--getList--" + sourceBean.key)
         }
         if (json != null) {
-            withContext(Dispatchers.IO) { resultParser.json(listResult, json, sourceBean.key) }
+            val parsed = withContext(Dispatchers.IO) { resultParser.json(listResult, json, sourceBean.key) }
+            SourceRuntimeState.cacheListVideos(sourceBean.key, parsed?.movie?.videoList)
         } else {
             AppLog.i("echo--list-spider-null:" + sourceBean.key + " sort=" + sortData.id + " pg=" + page)
             listResult.postValue(null)
@@ -82,13 +83,14 @@ class ListLoader(
                     else JSONObject(sortData.filterSelect).toString()
                 )
             }
-            withContext(Dispatchers.IO) {
+            val parsed = withContext(Dispatchers.IO) {
                 if (type == 0) {
                     resultParser.xml(listResult, body, sourceBean.key)
                 } else {
                     resultParser.json(listResult, body, sourceBean.key)
                 }
             }
+            SourceRuntimeState.cacheListVideos(sourceBean.key, parsed?.movie?.videoList)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -128,7 +130,8 @@ class ListLoader(
                     params("extend", extend)
                 }
             }
-            withContext(Dispatchers.IO) { resultParser.json(listResult, body, sourceBean.key) }
+            val parsed = withContext(Dispatchers.IO) { resultParser.json(listResult, body, sourceBean.key) }
+            SourceRuntimeState.cacheListVideos(sourceBean.key, parsed?.movie?.videoList)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

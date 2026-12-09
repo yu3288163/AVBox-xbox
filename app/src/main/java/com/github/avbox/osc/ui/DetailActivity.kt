@@ -327,6 +327,12 @@ class DetailActivity : BaseActivity(), PageHost {
 
     override fun onPlaybackLinesExhausted(): Boolean = startDetailFallbackAfterLinesExhausted()
 
+    override fun onLastEpisodeCompleted(): Boolean {
+        // 当前季最后一集播完：让 ViewModel 查同系列下一季并自动切过去起播。
+        // 返回是否真正接管（有下一季且成功发起切换），播放器据此决定是否提示「最后一集」。
+        return vm.autoPlayNextSeason()
+    }
+
     override fun showEpisodeSheet() {
         if (vm.vodInfo != null) vm.showEpisodeSheet()
     }

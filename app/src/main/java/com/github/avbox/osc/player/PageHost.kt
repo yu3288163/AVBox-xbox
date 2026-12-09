@@ -19,4 +19,7 @@ interface PageHost {
     fun showEpisodeSheet()
 
     fun onPlaybackLinesExhausted(): Boolean
+
+    /** 当前季最后一集播完，页面可自动切到下一季；返回 true 表示已接管。 */
+    fun onLastEpisodeCompleted(): Boolean = false
 }

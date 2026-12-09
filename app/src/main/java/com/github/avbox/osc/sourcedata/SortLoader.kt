@@ -38,6 +38,9 @@ class SortLoader(
         if (!hasHomeRecVideos(sortXml)) {
             return
         }
+        // 首页/分类推荐流也缓存一份，供详情页「系列剧」跨季匹配（搜索接口常被限流）。
+        SourceRuntimeState.cacheListVideos(sourceKey, sortXml?.videoList)
+
         if (!shouldBypassSortCache(sourceKey, sourceBean) && !hasActionSort(sortXml)) {
             synchronized(sortCache) {
                 sortCache[sourceKey] = sortXml
