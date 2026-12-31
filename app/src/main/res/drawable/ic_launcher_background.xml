@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Y-BOX 图标背景：与 1231.png 主色调一致的蓝紫→品红渐变，
+     自适应图标被系统裁切或视差移动时露出的边缘不突兀。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#2B57EB"
+        android:centerColor="#6A37DC"
+        android:endColor="#FF5A8A"
+        android:angle="315" />
+</shape>
